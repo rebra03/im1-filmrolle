@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <title>Die Filmrolle</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-theme="light">
+
+    <header class="topnav">
+      <a href="index.html" class="button nav-start active">Startseite</a>
+
+      <nav id="hauptmenu" class="hauptmenu">
+
+        <!-- Nur Mobile – Menü schliessen -->
+        <button id="menu-close" class="button menu-close nur-mobile">
+          Close <img src="img/icons/close.svg" alt="" />
+        </button>
+
+        <ul>
+          <!-- Nur Mobile – Bei Burgern-Menü in einer Liste mit den anderen 2 -->
+          <li class="nur-mobile"><a href="index.html" class="button active">Startseite</a></li>
+
+
+          <li><a href="ueber-mich.html" class="button">Über mich</a></li>
+          <li><a href="kontakt.html" class="button">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <!-- Light-Dark Mode Button -->
+      <button id="toggle-theme" class="button">
+        <img src="img/icons/theme.svg" alt="Light-, Dark-Mode umschalten" />
+      </button>
+
+      <!-- Nur Mobile – Menü öffnen -->
+      <button id="menu-open" class="button menu-open nur-mobile">
+        <img src="img/icons/menu.svg" alt="Menü öffnen" />
+      </button>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="seitentitel">
+        <h1>Die Filmrolle</h1>
+        <p class="untertitel">Ein analoges Medium, das Licht, Zeit <br />und Erinnerungen speichert.</p>
+        <img class="hero-bild" src="img/home/filmdose.png" alt="Schwarze Filmdose mit einem herausgezogenen braunen Filmstreifen" width="1600" height="800" />
+      </section>
+
+      <!-- Was ist eine Filmrolle? -->
+      <section class="zweispaltig">
+        <article class="text-block">
+          <h2>Was ist eine Filmrolle?</h2>
+          <p>Ein lichtempfindlicher Film, der Bilder analog speichert. Nicht als Datei, sondern als chemische Spur des Lichts.</p>
+          <p>Jede Aufnahme entsteht durch einen einzigartigen Moment, in dem Licht auf die Oberfläche des Films trifft. Erst durch die Entwicklung wird sichtbar, was zuvor verborgen auf dem Film gespeichert wurde.</p>
+        </article>
+        <img class="foto" src="img/home/filmstreifen.jpg" alt="Geschwungener Filmstreifen im warmen Licht" width="1200" height="860" />
+      </section>
+
+      <!-- Aufbau eines Filmstreifens -->
+      <section class="inhalt">
+        <div class="intro">
+          <h2>Aufbau eines Filmstreifens</h2>
+          <p>Ein Film besteht aus mehreren hauchdünnen Schichten. In der Emulsion sitzen lichtempfindliche Silberkristalle, die das Bild festhalten. Die anderen Schichten schützen, tragen und verhindern störende Lichtreflexe.</p>
+        </div>
+        <figure class="schichten">
+          <div class="bild-ausschnitt">
+            <img class="schichten-bild" src="img/home/filmschichten.png" alt="Übereinander geschichtete, transparente Filmschichten in Bernsteinfarben" width="1400" height="700" />
+          </div>
+          <figcaption>
+            <ul class="schichten-liste">
+              <li><span class="punkt"></span><span class="linie"></span>Schutzschicht</li>
+              <li><span class="punkt"></span><span class="linie"></span>Emulsionsschicht</li>
+              <li><span class="punkt"></span><span class="linie"></span>Trägerschicht</li>
+              <li><span class="punkt"></span><span class="linie"></span>Antihalationsschicht</li>
+            </ul>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Entwicklung im Labor -->
+      <section class="inhalt">
+        <div class="intro">
+          <h2>Entwicklung im Labor</h2>
+          <p>Erst in der Dunkelkammer wird aus der unsichtbaren Spur ein Bild. Chemikalien machen das belichtete Silber sichtbar und fixieren es dauerhaft. Zurück bleibt das Negativ, mit vertauschten Farben und Tonwerten.</p>
+          <p class="hinweis-desktop">Fahre mit dem Cursor über die Negative, um sie zu entwickeln.</p>
+          <p class="hinweis-mobile">Tippe auf die Negative, um sie zu entwickeln.</p>
+        </div>
+        <div class="negativ-grid">
+          <button class="negativ">
+            <img class="negativ-bild" src="img/labor/essen-negativ.jpg" alt="Negativ eines gedeckten Küchentischs" width="1400" height="928" />
+            <img class="positiv-bild" src="img/labor/essen-positiv.jpg" alt="Entwickeltes Foto: Küchentisch mit Weisswein, Schinken und frischen Kräutern" width="1400" height="928" />
+          </button>
+          <button class="negativ nur-desktop">
+            <img class="negativ-bild" src="img/labor/markt-negativ.jpg" alt="Negativ eines Gemüsestands in einer Markthalle" width="1400" height="928" />
+            <img class="positiv-bild" src="img/labor/markt-positiv.jpg" alt="Entwickeltes Foto: Gemüsestand in einer Markthalle mit bunten Auslagen" width="1400" height="928" />
+          </button>
+        </div>
+      </section>
+
+      <!-- Bilder auf Film (Karussell) -->
+      <section class="inhalt galerie">
+        <div class="intro">
+          <h2>Bilder auf Film</h2>
+          <p>Momente aus verschiedenen Ländern, festgehalten auf Film. Eine Auswahl meiner Lieblinge.</p>
+        </div>
+        <div class="karussell-steuerung">
+          <button class="button pfeil" onclick="back()">←</button>
+          <button class="button pfeil" onclick="next()">→</button>
+        </div>
+
+        <div class="karussell">
+          <img class="bild-links" src="img/galerie/wohnung-argentinien.jpg" alt="Farbige Wellblechhäuser mit Treppen und Wäscheleinen in einem Innenhof in Argentinien" width="1400" height="928" />
+          <img class="bild" src="img/galerie/kakteen-insel.jpg" alt="Riesige Kakteen auf einer Insel im Salzsee" width="1400" height="928" />
+          <img class="bild-rechts" src="img/galerie/innenhof-neapel.jpg" alt="Geparkte Autos und Roller in einem Innenhof in Neapel" width="1400" height="988" />
+        </div>
+      </section>
+    </main>
+
+
+
+    <footer>
+      <a href="impressum.html" class="button">Impressum</a>
+    </footer>
+    <script src="js/script.js" defer></script>
+  </body>
+</html>

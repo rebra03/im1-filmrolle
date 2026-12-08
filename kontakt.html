@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Kontakt – Fragen, Projekte oder einfach Lust auf einen Austausch? Schreib mir." />
+    <title>Kontakt – Die Filmrolle</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-theme="light">
+    <header class="topnav">
+      <a href="index.html" class="button nav-start">Startseite</a>
+      <nav id="hauptmenu" class="hauptmenu">
+        <button id="menu-close" class="button menu-close">
+          Close <img src="img/icons/close.svg" alt="" />
+        </button>
+        <ul>
+          <li class="nur-mobile"><a href="index.html" class="button">Startseite</a></li>
+          <li><a href="ueber-mich.html" class="button">Über mich</a></li>
+          <li><a href="kontakt.html" class="button active">Kontakt</a></li>
+        </ul>
+      </nav>
+      <button id="toggle-theme" class="button">
+        <img src="img/icons/theme.svg" alt="Hell- und Dunkelmodus umschalten" />
+      </button>
+      <button id="menu-open" class="button menu-open">
+        <img src="img/icons/menu.svg" alt="Menü öffnen" />
+      </button>
+    </header>
+
+    <main>
+      <section class="seitentitel">
+        <h1>Kontakt</h1>
+        <p class="untertitel">Fragen, Projekte oder einfach Lust auf einen <br />Austausch? Schreib mir.</p>
+      </section>
+
+      <section class="karten-grid">
+        <article class="karte">
+          <h2>Formular</h2>
+          <form action="#" class="contact-form" method="get">
+            <div class="feld">
+              <label for="vorname">Vorname</label>
+              <input type="text" id="vorname" name="vorname" required />
+            </div>
+            <div class="feld">
+              <label for="nachname">Nachname</label>
+              <input type="text" id="nachname" name="nachname" required />
+            </div>
+            <div class="feld">
+              <label for="email">E-Mail</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="feld">
+              <label for="telefon">Telefonnummer</label>
+              <input type="tel" id="telefon" name="telefon" />
+            </div>
+            <div class="feld feld-breit">
+              <label for="nachricht">Nachricht</label>
+              <textarea id="nachricht" name="nachricht" rows="1" required></textarea>
+            </div>
+            <button type="submit" class="button">Absenden</button>
+          </form>
+        </article>
+
+        <article class="karte klein">
+          <h2>Direktkontakt</h2>
+          <address class="kontaktdaten">
+            <span>Renato Braun</span>
+            <a href="mailto:braunrenato03@gmail.com">braunrenato03@gmail.com</a>
+            <a href="tel:+41793390271">+41 79 339 02 71</a>
+            <span>Mattenweg 1, 2556 Schwadernau</span>
+          </address>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <a href="impressum.html" class="button">Impressum</a>
+    </footer>
+    <script src="js/script.js" defer></script>
+  </body>
+</html>

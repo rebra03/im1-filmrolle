@@ -1,0 +1,676 @@
+@import "resets.css";
+@import "fonts.css";
+
+:root {
+
+  font-size: 16px;
+
+  /*farben*/
+  --bg-color: #ffffff;
+  --surface: #d9d9d9;
+  --text-color: #05161a;
+  --text-color-2: #6c4e3e;
+  --button: #eaeaea;
+  --button-hover: #b8b8b8;
+  --button-text: #05161a;
+  --shadow: rgba(0, 0, 0, 0.1);
+
+  /*abstände*/
+  --ga-section: 7.5rem;
+  --ga-page: 3.75rem;
+  --ga-large: 2.5rem;
+  --ga-medium: 1.25rem;
+  --ga-small: 0.625rem;
+  --ga-bilder: 4vw;
+
+  /*schriften*/
+  --f-h1: 500 6rem/120% 'Inter', sans-serif;
+  --f-h2: 500 4rem/120% 'Inter', sans-serif;
+  --f-text: 400 1.5rem/130% 'Inter', sans-serif;
+  --f-pfeil: 700 2.5rem/100% 'Inter', sans-serif;
+
+  /*buttons*/
+  --button-height: 3.7rem;
+  --button-padding: 0.9375rem 1.5625rem;
+  --button-radius: 2.5rem;
+  --button-icon: 1.8rem;
+
+  /*ecken*/
+  --radius: 1.25rem;
+}
+
+
+[data-theme="dark"] {
+  --bg-color: #281e19;
+  --surface: #05161a;
+  --text-color: #ffffff;
+  --text-color-2: #d9d9d9;
+  --button: #e5e5e5;
+  --button-hover: #b8b8b8;
+  --button-text: #05161a;
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
+body {
+  display: flex;
+  background-color: var(--bg-color);
+  font: var(--f-text);
+  color: var(--text-color);
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1 {
+  font: var(--f-h1);
+}
+
+h2 {
+  font: var(--f-h2);
+}
+
+a {
+  color: inherit;
+}
+
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: var(--button-height);
+  background-color: var(--button);
+  font: var(--f-text);
+  padding: var(--button-padding);
+  color: var(--button-text);
+  text-decoration: none;
+  border: none;
+  border-radius: var(--button-radius);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  .button:hover,
+  .button.active {
+    background-color: var(--button-hover);
+  }
+  img {
+    width: var(--button-icon);
+  }
+}
+
+
+/* Navigation */
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: var(--ga-medium);
+  padding: var(--ga-large) var(--ga-page);
+
+  .hauptmenu {
+    margin-left: auto;
+  }
+
+  ul {
+    display: flex;
+    list-style: none;
+    gap: var(--ga-medium);
+  }
+}
+
+.nur-mobile {
+  display: none;
+}
+
+/* Allgemein */
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ga-section);
+  padding-bottom: var(--ga-section);
+}
+
+.seitentitel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--ga-large) var(--ga-page) 0;
+
+  .untertitel {
+    color: var(--text-color-2);
+  }
+
+  .hero-bild {
+    width: 79vw;
+    height: 31vw;
+    object-fit: cover;
+    margin-top: var(--ga-large);
+  }
+}
+
+.inhalt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ga-large);
+  padding: 0 var(--ga-page);
+}
+
+.intro {
+  width: 46vw;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ga-medium);
+  h2 {
+    text-align: center;
+  }
+}
+
+.zweispaltig {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--ga-large);
+  padding: 0 var(--ga-page);
+}
+
+.text-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ga-medium);
+  padding: 0 var(--ga-large);
+}
+
+.ueber-mich {
+  align-items: start;
+}
+
+.foto {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+
+/* Aufbau eines Filmstreifens */
+
+.schichten {
+  position: relative;
+  width: 82vw;
+
+  /* nur ein Ausschnitt vom Bild ist sichtbar, wie im Figma */
+  .bild-ausschnitt {
+    flex-shrink: 0;
+    width: 47.6vw;
+    height: 33.4vw;
+    overflow: hidden;
+  }
+
+  .schichten-bild {
+    width: 68.7vw;
+    max-width: none;
+    height: 34.4vw;
+    margin-left: -9vw;
+    margin-top: -0.9vw;
+  }
+}
+
+/* jede Beschriftung ist absolut positioniert, damit die Linie
+   genau bei der Spitze ihrer Schicht im Bild beginnt */
+.schichten-liste {
+  list-style: none;
+  color: var(--text-color-2);
+
+  li {
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    /* Mitte der Zeile liegt auf der Höhe der Schicht */
+    transform: translateY(-50%);
+  }
+
+  li:nth-child(1) {
+    top: 7.8vw;
+    left: 48.1vw;
+  }
+
+  li:nth-child(2) {
+    top: 13.5vw;
+    left: 48.1vw;
+  }
+
+  li:nth-child(3) {
+    top: 18vw;
+    left: 47.5vw;
+  }
+
+  li:nth-child(4) {
+    top: 22.9vw;
+    left: 46.9vw;
+  }
+
+  .punkt {
+    width: 1.25vw;
+    height: 1.25vw;
+    border: 1px solid var(--text-color-2);
+    border-radius: 50%;
+  }
+
+  .linie {
+    flex: 1;
+    height: 1px;
+    margin-right: var(--ga-medium);
+    background-color: var(--text-color-2);
+  }
+}
+
+
+/* Entwicklung im Labor */
+
+.negativ-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ga-large);
+  width: 100%;
+}
+
+/* das Positiv liegt über dem Negativ und wird beim Hover eingeblendet */
+.negativ {
+  position: relative;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+
+  img {
+    width: 100%;
+    height: 29vw;
+    object-fit: cover;
+  }
+
+  .positiv-bild {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  /* Desktop: mit der Maus darüberfahren
+     Handy: antippen (bleibt, bis man woanders hintippt) */
+  &:hover .positiv-bild,
+  &:focus .positiv-bild {
+    opacity: 1;
+  }
+
+  &.portrait img {
+    height: 59vw;
+  }
+}
+
+.hinweis-mobile {
+  display: none;
+}
+
+
+/* Bilder auf Film (Karussell) */
+
+/* seitliche Bilder dürfen nicht zum seitlichen Scrollen führen */
+.galerie {
+  padding: 0;
+  overflow: hidden;
+  .intro {
+    padding: 0 var(--ga-medium);
+    p {
+      text-align: center;
+    }
+  }
+}
+
+.karussell-steuerung {
+  display: flex;
+  gap: var(--ga-medium);
+
+  .pfeil {
+    height: auto;
+    font: var(--f-pfeil);
+  }
+}
+
+/* drei Bilder nebeneinander, das mittlere in der Mitte,
+   die seitlichen ragen links und rechts aus dem Bildschirm */
+.karussell {
+  display: flex;
+  justify-content: center;
+  gap: var(--ga-bilder);
+  transition: opacity 0.3s ease;
+
+  img {
+    flex-shrink: 0;
+    width: 42.6vw;
+    height: 28.2vw;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+}
+
+/* wird kurz per JavaScript gesetzt: alles ausblenden */
+.karussell.ausblenden {
+  opacity: 0;
+}
+
+
+/* Kontakt und Impressum */
+
+.karten-grid {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--ga-bilder);
+  padding: 0 var(--ga-page);
+}
+
+.karte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ga-large);
+  width: 46vw;
+  background-color: var(--bg-color);
+  padding: var(--ga-large);
+  border-radius: var(--radius);
+  box-shadow: 1px 1px 10px var(--shadow);
+
+  &.klein {
+    width: 32.8vw;
+  }
+
+  &.impressum {
+    width: 39vw;
+  }
+}
+
+.kontaktdaten {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ga-small);
+  font-style: normal;
+  a {
+    text-decoration: none;
+  }
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ga-large);
+
+  .feld {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .feld-breit {
+    grid-column: 1 / 3;
+  }
+
+  /* nur eine Linie unten wie im Figma */
+  input, textarea {
+    background: none;
+    color: var(--text-color);
+    font: var(--f-text);
+    padding: var(--ga-small) 0;
+    border: none;
+    border-bottom: 1px solid var(--text-color);
+  }
+
+  textarea {
+    resize: none;
+  }
+
+  button {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+
+
+/* Footer */
+
+footer {
+  display: flex;
+  background: var(--surface);
+  justify-content: flex-end;
+  padding: var(--ga-large) var(--ga-page);
+}
+
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  :root {
+    /*abstände*/
+    --ga-section: 3.75rem;
+    --ga-page: 1.875rem;
+    --ga-large: 1.25rem;
+    --ga-bilder: 7.5vw;
+
+    /*schriften*/
+    --f-h1: 500 3rem/120% 'Inter', sans-serif;
+    --f-h2: 500 2rem/120% 'Inter', sans-serif;
+    --f-text: 400 1rem/130% 'Inter', sans-serif;
+    --f-pfeil: 400 1rem/100% 'Inter', sans-serif;
+
+    /*buttons*/
+    --button-height: 2.5rem;
+    --button-padding: 0.625rem 1.25rem;
+    --button-icon: 1rem;
+  }
+
+  /* Navigation mit Burger-Menü */
+  .topnav {
+    padding: var(--ga-medium) var(--ga-page);
+
+    .nav-start {
+      display: none;
+    }
+
+    #toggle-theme {
+      margin-left: auto;
+    }
+  }
+
+  .menu-open {
+    display: inline-flex;
+  }
+
+  .hauptmenu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 100;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--bg-color);
+    padding: var(--ga-medium) var(--ga-page);
+
+    &.offen {
+      display: flex;
+    }
+
+    .menu-close {
+      display: inline-flex;
+      align-self: flex-end;
+      img {
+        width: 0.8rem;
+      }
+    }
+
+    ul {
+      flex-direction: column;
+      margin-top: 3.75rem;
+    }
+
+    .nur-mobile {
+      display: block;
+    }
+
+    /* die Links im Burger-Menü sind keine Buttons, sondern grosse Wörter */
+    ul .button {
+      height: auto;
+      background: none;
+      padding: 0;
+      font: var(--f-h1);
+      color: var(--text-color);
+      text-decoration: underline;
+    }
+  }
+
+  .seitentitel {
+    padding-top: var(--ga-small);
+
+    .untertitel {
+      width: 70vw;
+      br {
+        display: none;
+      }
+    }
+
+    .hero-bild {
+      width: 100%;
+      height: 35.6vw;
+    }
+  }
+
+  .intro {
+    width: 100%;
+  }
+
+  .zweispaltig {
+    grid-template-columns: 1fr;
+    .text-block {
+      padding: 0;
+      h2 {
+        text-align: center;
+      }
+    }
+  }
+
+  /* Bild vor dem Text */
+  .ueber-mich .portrait {
+    order: -1;
+  }
+
+  /* Bild ragt links aus dem Bildschirm, Ausschnitt wie im Figma */
+  .schichten {
+    width: 100%;
+
+    .bild-ausschnitt {
+      width: 51.2vw;
+      height: 52.7vw;
+      margin-left: -13.7vw;
+    }
+
+    .schichten-bild {
+      width: 124vw;
+      height: 62vw;
+      margin-left: -51vw;
+      margin-top: -1.75vw;
+    }
+  }
+
+  .schichten-liste {
+    li:nth-child(1) {
+      top: 13.8vw;
+      left: 38.4vw;
+    }
+    li:nth-child(2) {
+      top: 24.1vw;
+      left: 38.4vw;
+    }
+    li:nth-child(3) {
+      top: 32.3vw;
+      left: 37.4vw;
+    }
+    li:nth-child(4) {
+      top: 41.1vw;
+      left: 36.2vw;
+    }
+    .punkt {
+      width: 2.25vw;
+      height: 2.25vw;
+    }
+    .linie {
+      margin-right: var(--ga-small);
+    }
+  }
+
+  .negativ-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .negativ {
+    img {
+      height: 57vw;
+    }
+    &.portrait img {
+      height: 114vw;
+    }
+  }
+
+  /* auf Mobile nur ein Negativ */
+  .nur-desktop,
+  .hinweis-desktop {
+    display: none;
+  }
+
+  .hinweis-mobile {
+    display: block;
+  }
+
+  .karussell-steuerung .pfeil {
+    height: var(--button-height);
+  }
+
+  /* kleinere Lücke, damit man links und rechts noch ein Stück Bild sieht */
+  .karussell {
+    gap: 4vw;
+
+    img {
+      width: 80vw;
+      height: 53vw;
+    }
+  }
+
+  .karten-grid {
+    flex-direction: column;
+  }
+
+  .karte,
+  .karte.klein,
+  .karte.impressum {
+    width: 100%;
+  }
+
+  .contact-form {
+    grid-template-columns: 1fr;
+    gap: var(--ga-medium);
+    .feld-breit {
+      grid-column: 1;
+    }
+    button {
+      grid-column: 1;
+      justify-self: start;
+    }
+  }
+
+  footer {
+    padding: var(--ga-medium) var(--ga-page);
+  }
+}
