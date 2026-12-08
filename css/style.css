@@ -1,11 +1,14 @@
 @import "resets.css";
 @import "fonts.css";
 
+
+/* ==================== Variablen ==================== */
+
 :root {
 
   font-size: 16px;
 
-  /*farben*/
+
   --bg-color: #ffffff;
   --surface: #d9d9d9;
   --text-color: #05161a;
@@ -15,7 +18,7 @@
   --button-text: #05161a;
   --shadow: rgba(0, 0, 0, 0.1);
 
-  /*abstände*/
+
   --ga-section: 7.5rem;
   --ga-page: 3.75rem;
   --ga-large: 2.5rem;
@@ -23,22 +26,21 @@
   --ga-small: 0.625rem;
   --ga-bilder: 4vw;
 
-  /*schriften*/
+
   --f-h1: 500 6rem/120% 'Inter', sans-serif;
   --f-h2: 500 4rem/120% 'Inter', sans-serif;
   --f-text: 400 1.5rem/130% 'Inter', sans-serif;
   --f-pfeil: 700 2.5rem/100% 'Inter', sans-serif;
 
-  /*buttons*/
+
   --button-height: 3.7rem;
   --button-padding: 0.9375rem 1.5625rem;
   --button-radius: 2.5rem;
   --button-icon: 1.8rem;
 
-  /*ecken*/
+
   --radius: 1.25rem;
 }
-
 
 [data-theme="dark"] {
   --bg-color: #281e19;
@@ -50,6 +52,9 @@
   --button-text: #05161a;
   --shadow: rgba(0, 0, 0, 0.4);
 }
+
+
+/* ==================== Allgemein (alle Seiten) ==================== */
 
 body {
   display: flex;
@@ -68,17 +73,14 @@ h2 {
   font: var(--f-h2);
 }
 
+/* Macht dass Links nicht blau sind */
 a {
   color: inherit;
 }
 
-
-/* Buttons */
-
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
   height: var(--button-height);
   background-color: var(--button);
   font: var(--f-text);
@@ -89,17 +91,19 @@ a {
   border-radius: var(--button-radius);
   cursor: pointer;
   transition: background-color 0.3s ease;
-  .button:hover,
-  .button.active {
-    background-color: var(--button-hover);
-  }
+
   img {
     width: var(--button-icon);
   }
 }
 
+.button:hover,
+.button.active {
+  background-color: var(--button-hover);
+}
 
-/* Navigation */
+
+/* ==================== Header / Navigation ==================== */
 
 .topnav {
   display: flex;
@@ -122,7 +126,8 @@ a {
   display: none;
 }
 
-/* Allgemein */
+
+/* ==================== Main ==================== */
 
 main {
   flex: 1;
@@ -132,12 +137,16 @@ main {
   padding-bottom: var(--ga-section);
 }
 
+
+/* ---------- Seitenanfang (alle Seiten) ---------- */
+
 .seitentitel {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   padding: var(--ga-large) var(--ga-page) 0;
+  color: var(--text-color);
 
   .untertitel {
     color: var(--text-color-2);
@@ -151,7 +160,33 @@ main {
   }
 }
 
-.inhalt {
+
+/* ---------- Startseite: Was ist eine Filmrolle? ---------- */
+
+.zweispaltig {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--ga-large);
+  padding: 0 var(--ga-page);
+}
+
+.text-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ga-medium);
+  padding: 0 var(--ga-large);
+}
+
+.foto {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+
+/* ---------- Startseite: Zwischentitel und Text oben ---------- */
+
+.abschnitt {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -169,38 +204,14 @@ main {
   }
 }
 
-.zweispaltig {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: var(--ga-large);
-  padding: 0 var(--ga-page);
-}
 
-.text-block {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ga-medium);
-  padding: 0 var(--ga-large);
-}
-
-.ueber-mich {
-  align-items: start;
-}
-
-.foto {
-  width: 100%;
-  border-radius: var(--radius);
-}
-
-
-/* Aufbau eines Filmstreifens */
+/* ---------- Startseite: Aufbau eines Filmstreifens ---------- */
 
 .schichten {
   position: relative;
   width: 82vw;
 
-  /* nur ein Ausschnitt vom Bild ist sichtbar, wie im Figma */
+
   .bild-ausschnitt {
     flex-shrink: 0;
     width: 47.6vw;
@@ -217,8 +228,7 @@ main {
   }
 }
 
-/* jede Beschriftung ist absolut positioniert, damit die Linie
-   genau bei der Spitze ihrer Schicht im Bild beginnt */
+/* jede Beschriftung ist Hardcoded*/
 .schichten-liste {
   list-style: none;
   color: var(--text-color-2);
@@ -268,7 +278,11 @@ main {
 }
 
 
-/* Entwicklung im Labor */
+/* ---------- Startseite: Entwicklung im Labor  ---------- */
+
+.hinweis-mobile {
+  display: none;
+}
 
 .negativ-grid {
   display: grid;
@@ -277,7 +291,6 @@ main {
   width: 100%;
 }
 
-/* das Positiv liegt über dem Negativ und wird beim Hover eingeblendet */
 .negativ {
   position: relative;
   padding: 0;
@@ -300,8 +313,7 @@ main {
     transition: opacity 0.8s ease;
   }
 
-  /* Desktop: mit der Maus darüberfahren
-     Handy: antippen (bleibt, bis man woanders hintippt) */
+
   &:hover .positiv-bild,
   &:focus .positiv-bild {
     opacity: 1;
@@ -312,12 +324,8 @@ main {
   }
 }
 
-.hinweis-mobile {
-  display: none;
-}
 
-
-/* Bilder auf Film (Karussell) */
+/* ---------- Startseite: Bilder auf Film (Karussell) ---------- */
 
 /* seitliche Bilder dürfen nicht zum seitlichen Scrollen führen */
 .galerie {
@@ -364,7 +372,14 @@ main {
 }
 
 
-/* Kontakt und Impressum */
+/* ---------- Über mich ---------- */
+
+.ueber-mich {
+  align-items: start;
+}
+
+
+/* ---------- Kontakt und Impressum ---------- */
 
 .karten-grid {
   display: flex;
@@ -390,16 +405,6 @@ main {
 
   &.impressum {
     width: 39vw;
-  }
-}
-
-.kontaktdaten {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ga-small);
-  font-style: normal;
-  a {
-    text-decoration: none;
   }
 }
 
@@ -437,8 +442,18 @@ main {
   }
 }
 
+.kontaktdaten {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ga-small);
+  font-style: normal;
+  a {
+    text-decoration: none;
+  }
+}
 
-/* Footer */
+
+/* ==================== Footer ==================== */
 
 footer {
   display: flex;
@@ -448,9 +463,11 @@ footer {
 }
 
 
-/* Mobile */
+/* ==================== Mobile (gleiche Reihenfolge wie oben) ==================== */
 
 @media (max-width: 760px) {
+
+  /* ---------- Variablen ---------- */
   :root {
     /*abstände*/
     --ga-section: 3.75rem;
@@ -470,7 +487,7 @@ footer {
     --button-icon: 1rem;
   }
 
-  /* Navigation mit Burger-Menü */
+  /* ---------- Header / Navigation mit Burger-Menü ---------- */
   .topnav {
     padding: var(--ga-medium) var(--ga-page);
 
@@ -507,9 +524,6 @@ footer {
     .menu-close {
       display: inline-flex;
       align-self: flex-end;
-      img {
-        width: 0.8rem;
-      }
     }
 
     ul {
@@ -532,6 +546,7 @@ footer {
     }
   }
 
+  /* ---------- Seitentitel ---------- */
   .seitentitel {
     padding-top: var(--ga-small);
 
@@ -548,10 +563,7 @@ footer {
     }
   }
 
-  .intro {
-    width: 100%;
-  }
-
+  /* ---------- Was ist eine Filmrolle? ---------- */
   .zweispaltig {
     grid-template-columns: 1fr;
     .text-block {
@@ -562,11 +574,12 @@ footer {
     }
   }
 
-  /* Bild vor dem Text */
-  .ueber-mich .portrait {
-    order: -1;
+  /* ---------- Sektionen mit Titel und Text oben ---------- */
+  .intro {
+    width: 100%;
   }
 
+  /* ---------- Aufbau eines Filmstreifens ---------- */
   /* Bild ragt links aus dem Bildschirm, Ausschnitt wie im Figma */
   .schichten {
     width: 100%;
@@ -611,8 +624,22 @@ footer {
     }
   }
 
+  /* ---------- Entwicklung im Labor ---------- */
+  .hinweis-desktop {
+    display: none;
+  }
+
+  .hinweis-mobile {
+    display: block;
+  }
+
   .negativ-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* auf Mobile nur ein Negativ */
+  .nur-desktop {
+    display: none;
   }
 
   .negativ {
@@ -624,16 +651,7 @@ footer {
     }
   }
 
-  /* auf Mobile nur ein Negativ */
-  .nur-desktop,
-  .hinweis-desktop {
-    display: none;
-  }
-
-  .hinweis-mobile {
-    display: block;
-  }
-
+  /* ---------- Bilder auf Film (Karussell) ---------- */
   .karussell-steuerung .pfeil {
     height: var(--button-height);
   }
@@ -648,6 +666,13 @@ footer {
     }
   }
 
+  /* ---------- Über mich ---------- */
+  /* Bild vor dem Text */
+  .ueber-mich .portrait {
+    order: -1;
+  }
+
+  /* ---------- Kontakt und Impressum ---------- */
   .karten-grid {
     flex-direction: column;
   }
@@ -670,6 +695,7 @@ footer {
     }
   }
 
+  /* ---------- Footer ---------- */
   footer {
     padding: var(--ga-medium) var(--ga-page);
   }
